@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Démonstration complète des propriétés CSS Grid pour les items individuels : grid-area, grid-column, grid-row, justify-self et align-self. Guide visuel interactif pour le positionnement précis des éléments dans une grille CSS.">
+    <meta name="keywords" content="CSS Grid, grid-area, grid-column, grid-row, justify-self, align-self, CSS3, développement web, positionnement grid, items grid">
+    <meta name="author" content="MODE 83 - Centre de Formation Numérique">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="French">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.mode83.fr/css-grid-items-demo">
+    <meta property="og:title" content="CSS Grid Items - Positionnement et Alignement Individuel">
+    <meta property="og:description" content="Guide visuel interactif des propriétés CSS Grid pour contrôler précisément les éléments individuels : grid-area, grid-column, grid-row, justify-self et align-self">
+    <meta property="og:image" content="https://www.mode83.fr/images/css-grid-items-demo.jpg">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.mode83.fr/css-grid-items-demo">
+    <meta property="twitter:title" content="CSS Grid Items - Positionnement et Alignement Individuel">
+    <meta property="twitter:description" content="Maîtrisez le positionnement précis des éléments dans CSS Grid">
+    <meta property="twitter:image" content="https://www.mode83.fr/images/css-grid-items-demo.jpg">
+    
+    <!-- Structured Data JSON-LD -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "CSS Grid Items - Positionnement et Alignement Individuel",
+        "description": "Guide visuel interactif des propriétés CSS Grid pour les éléments individuels incluant grid-area, grid-column, grid-row, justify-self et align-self",
+        "author": {
+            "@type": "Organization",
+            "name": "MODE 83",
+            "url": "https://www.mode83.fr"
+        },
+        "datePublished": "2025-01-06",
+        "dateModified": "2025-01-06",
+        "inLanguage": "fr-FR",
+        "proficiencyLevel": "Intermediate"
+    }
+    </script>
+    
+    <link rel="canonical" href="https://www.mode83.fr/css-grid-items-demo">
+    <title>CSS Grid Items : grid-area, grid-column, grid-row, justify-self, align-self | MODE 83</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .page-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        main {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .demo-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        h3 {
+            color: #764ba2;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            margin-top: 20px;
+        }
+        
+        .properties-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .properties-info code {
+            background: #e9ecef;
+            padding: 2px 6px;
+            border-radius: 3px;
+            color: #e83e8c;
+            font-weight: bold;
+        }
+        
+        .code-block {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+        
+        .code-block .keyword {
+            color: #c678dd;
+        }
+        
+        .code-block .property {
+            color: #e06c75;
+        }
+        
+        .code-block .value {
+            color: #98c379;
+        }
+        
+        .code-block .comment {
+            color: #5c6370;
+        }
+        
+        /* Grille de base pour visualisation */
+        .grid-visual {
+            display: grid;
+            background: linear-gradient(135deg, #667eea10 0%, #764ba210 100%);
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px dashed #667eea;
+            margin: 20px 0;
+            position: relative;
+        }
+        
+        .grid-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            opacity: 0.3;
+        }
+        
+        .grid-item {
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            min-height: 80px;
+        }
+        
+        .grid-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+        
+        .item-label {
+            font-size: 0.75rem;
+            opacity: 0.9;
+            margin-top: 8px;
+            background: rgba(0,0,0,0.2);
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+        
+        /* Démonstration grid-area */
+        .demo-grid-area {
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: 80px 150px 150px 80px;
+            gap: 15px;
+            min-height: 500px;
+            grid-template-areas:
+                "header header header"
+                "sidebar main main"
+                "sidebar content content"
+                "footer footer footer";
+        }
+        
+        .area-header {
+            grid-area: header;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .area-sidebar {
+            grid-area: sidebar;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .area-main {
+            grid-area: main;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        
+        .area-content {
+            grid-area: content;
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+        
+        .area-footer {
+            grid-area: footer;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+        
+        /* Démonstration grid-column */
+        .demo-grid-column {
+            grid-template-columns: repeat(6, 1fr);
+            grid-template-rows: repeat(3, 100px);
+            gap: 10px;
+        }
+        
+        .column-item-1 {
+            grid-column: 1 / 3;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .column-item-2 {
+            grid-column: 3 / 5;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .column-item-3 {
+            grid-column: 5 / 7;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        
+        .column-item-4 {
+            grid-column: 1 / 4;
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+        
+        .column-item-5 {
+            grid-column: 4 / 7;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+        
+        .column-item-6 {
+            grid-column: 2 / 6;
+            background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+        }
+        
+        /* Démonstration grid-row */
+        .demo-grid-row {
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(5, 80px);
+            gap: 10px;
+        }
+        
+        .row-item-1 {
+            grid-row: 1 / 3;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .row-item-2 {
+            grid-row: 1 / 4;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .row-item-3 {
+            grid-row: 1 / 2;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        
+        .row-item-4 {
+            grid-row: 3 / 6;
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+        
+        .row-item-5 {
+            grid-row: 4 / 6;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+        
+        .row-item-6 {
+            grid-row: 2 / 4;
+            background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+        }
+        
+        /* Démonstration justify-self */
+        .demo-justify-self {
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 120px);
+            gap: 10px;
+        }
+        
+        .justify-start {
+            justify-self: start;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            width: 100px;
+        }
+        
+        .justify-center {
+            justify-self: center;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            width: 100px;
+        }
+        
+        .justify-end {
+            justify-self: end;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            width: 100px;
+        }
+        
+        .justify-stretch {
+            justify-self: stretch;
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+        
+        /* Démonstration align-self */
+        .demo-align-self {
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 150px);
+            gap: 10px;
+        }
+        
+        .align-start {
+            align-self: start;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 60px;
+        }
+        
+        .align-center {
+            align-self: center;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            height: 60px;
+        }
+        
+        .align-end {
+            align-self: end;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            height: 60px;
+        }
+        
+        .align-stretch {
+            align-self: stretch;
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+        
+        /* Démonstration combinée */
+        .demo-combined {
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(4, 100px);
+            gap: 15px;
+            min-height: 500px;
+        }
+        
+        .combined-1 {
+            grid-column: 1 / 3;
+            grid-row: 1 / 2;
+            justify-self: center;
+            align-self: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            width: 150px;
+            height: 60px;
+        }
+        
+        .combined-2 {
+            grid-column: 3 / 5;
+            grid-row: 1 / 3;
+            justify-self: stretch;
+            align-self: stretch;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .combined-3 {
+            grid-column: 1 / 2;
+            grid-row: 2 / 4;
+            justify-self: start;
+            align-self: end;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            width: 80px;
+            height: 80px;
+        }
+        
+        .combined-4 {
+            grid-column: 2 / 4;
+            grid-row: 3 / 5;
+            justify-self: end;
+            align-self: start;
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            width: 120px;
+            height: 70px;
+        }
+        
+        .combined-5 {
+            grid-column: 4 / 5;
+            grid-row: 3 / 5;
+            justify-self: center;
+            align-self: center;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            width: 90px;
+            height: 90px;
+        }
+        
+        .note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+        
+        .visual-guide {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .comparison-table th,
+        .comparison-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .comparison-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: bold;
+        }
+        
+        .comparison-table tr:hover {
+            background: #f5f5f5;
+        }
+        
+        .page-footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            padding: 20px;
+            opacity: 0.9;
+        }
+        
+        .page-footer a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .page-footer a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .demo-grid-column {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .demo-grid-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .demo-combined {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .column-item-1,
+            .column-item-2,
+            .column-item-3 {
+                grid-column: span 1;
+            }
+            
+            .column-item-4,
+            .column-item-5 {
+                grid-column: span 2;
+            }
+            
+            .column-item-6 {
+                grid-column: span 3;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="page-header">
+        <h1>Propriétés CSS grid pour les items</h1>
+        <p class="subtitle">Maîtrisez grid-area, grid-column, grid-row, justify-self et align-self</p>
+    </header>
+    
+    <main>
+        <!-- Introduction -->
+        <section class="demo-section">
+            <h2>Introduction au positionnement des items grid</h2>
+            <p>
+                Les propriétés CSS Grid pour les items individuels permettent un <strong>contrôle précis du positionnement</strong> 
+                et de l'alignement de chaque élément dans la grille. <br> Contrairement aux propriétés du conteneur qui affectent tous les items, 
+                ces propriétés s'appliquent à des éléments spécifiques pour créer des layouts complexes et personnalisés.
+            </p>
+            <div class="visual-guide">
+                <strong>🎯 Propriétés essentielles :</strong>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>grid-area</strong> : Assigne un item à une zone nommée</li>
+                    <li><strong>grid-column</strong> : Positionne un item sur les colonnes</li>
+                    <li><strong>grid-row</strong> : Positionne un item sur les lignes</li>
+                    <li><strong>justify-self</strong> : Aligne un item horizontalement dans sa cellule</li>
+                    <li><strong>align-self</strong> : Aligne un item verticalement dans sa cellule</li>
+                </ul>
+            </div>
+        </section>
+        
+        <!-- Démonstration grid-area -->
+        <section class="demo-section">
+            <h2>1. Propriété grid-area</h2>
+            
+            <div class="properties-info" role="complementary" aria-label="Explication grid-area">
+                <p><strong>grid-area</strong> : Assigne un élément à une zone nommée définie dans <code>grid-template-areas</code>.</p>
+                <p>Cette propriété simplifie le positionnement en utilisant des noms descriptifs plutôt que des numéros de lignes.</p>
+            </div>
+            
+            <h3>Code CSS</h3>
+            <div class="code-block">
+              <pre>
+<span class="comment">/* Conteneur */</span>
+<span class="keyword">.grid-container</span> {
+  <span class="property">grid-template-areas</span>:
+    <span class="value">"header header header"</span>
+    <span class="value">"sidebar main main"</span>
+    <span class="value">"sidebar content content"</span>
+    <span class="value">"footer footer footer"</span>;
+}
+
+<span class="comment">/* Items */</span>
+<span class="keyword">.header</span> {
+  <span class="property">grid-area</span>: <span class="value">header</span>; <span class="comment">/* Utilise la zone nommée */</span>
+}
+<span class="keyword">.sidebar</span> {
+  <span class="property">grid-area</span>: <span class="value">sidebar</span>;
+}
+ </pre>           
+</div>
+            
+            <h3>Résultat visuel</h3>
+            <div class="grid-visual demo-grid-area" role="region" aria-label="Démonstration grid-area">
+                <div class="grid-item area-header" role="article" aria-label="Zone Header">
+                    HEADER
+                    <span class="item-label">grid-area: header</span>
+                </div>
+                <div class="grid-item area-sidebar" role="article" aria-label="Zone Sidebar">
+                    SIDEBAR
+                    <span class="item-label">grid-area: sidebar</span>
+                </div>
+                <div class="grid-item area-main" role="article" aria-label="Zone Main">
+                    MAIN
+                    <span class="item-label">grid-area: main</span>
+                </div>
+                <div class="grid-item area-content" role="article" aria-label="Zone Content">
+                    CONTENT
+                    <span class="item-label">grid-area: content</span>
+                </div>
+                <div class="grid-item area-footer" role="article" aria-label="Zone Footer">
+                    FOOTER
+                    <span class="item-label">grid-area: footer</span>
+                </div>
+            </div>
+            
+            <div class="note">
+                <strong>Note :</strong> Chaque élément est assigné à sa zone nommée avec <code>grid-area</code>. <br> 
+                Cette approche rend le code plus lisible et maintenable.
+            </div>
+        </section>
+        
+        <!-- Démonstration grid-column -->
+        <section class="demo-section">
+            <h2>2. Propriété grid-column</h2>
+            
+            <div class="properties-info" role="complementary" aria-label="Explication grid-column">
+                <p><strong>grid-column</strong> : Positionne un élément sur les colonnes en spécifiant les lignes de départ et de fin.</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><code>grid-column: 1 / 3;</code> - De la ligne de colonne 1 à 3 (occupe 2 colonnes)</li>
+                    <li><code>grid-column: span 2;</code> - S'étend sur 2 colonnes</li>
+                    <li><code>grid-column-start: 1;</code> et <code>grid-column-end: 3;</code> - Forme longue</li>
+                </ul>
+            </div>
+            
+            <h3>Code CSS</h3>
+            
+            <div class="code-block">
+              <pre> 
+<span class="keyword">.item</span> {
+  <span class="property">grid-column</span>: <span class="value">1 / 3</span>; <span class="comment">/* De la colonne 1 à 3 */</span>
+}
+
+<span class="keyword">.item-wide</span> {
+  <span class="property">grid-column</span>: <span class="value">2 / 6</span>; <span class="comment">/* Occupe 4 colonnes */</span>
+}
+  </pre>          
+</div>
+            
+            <h3>Résultat visuel - grille 6 colonnes</h3>
+            <div class="grid-visual demo-grid-column" role="region" aria-label="Démonstration grid-column">
+                <div class="grid-item column-item-1" role="article" aria-label="Item occupant colonnes 1 à 3">
+                    Item 1
+                    <span class="item-label">grid-column: 1 / 3</span>
+                </div>
+                <div class="grid-item column-item-2" role="article" aria-label="Item occupant colonnes 3 à 5">
+                    Item 2
+                    <span class="item-label">grid-column: 3 / 5</span>
+                </div>
+                <div class="grid-item column-item-3" role="article" aria-label="Item occupant colonnes 5 à 7">
+                    Item 3
+                    <span class="item-label">grid-column: 5 / 7</span>
+                </div>
+                <div class="grid-item column-item-4" role="article" aria-label="Item occupant colonnes 1 à 4">
+                    Item 4
+                    <span class="item-label">grid-column: 1 / 4</span>
+                </div>
+                <div class="grid-item column-item-5" role="article" aria-label="Item occupant colonnes 4 à 7">
+                    Item 5
+                    <span class="item-label">grid-column: 4 / 7</span>
+                </div>
+                <div class="grid-item column-item-6" role="article" aria-label="Item occupant colonnes 2 à 6">
+                    Item 6
+                    <span class="item-label">grid-column: 2 / 6</span>
+                </div>
+            </div>
+            
+            <div class="note">
+                <strong>Note :</strong> Les numéros représentent les <strong>lignes de grille</strong>, pas les colonnes elles-mêmes. <br> 
+                Une grille de 6 colonnes a 7 lignes verticales (0-6).
+            </div>
+        </section>
+        
+        <!-- Démonstration grid-row -->
+        <section class="demo-section">
+            <h2>3. Propriété grid-row</h2>
+            
+            <div class="properties-info" role="complementary" aria-label="Explication grid-row">
+                <p><strong>grid-row</strong> : Positionne un élément sur les lignes en spécifiant les lignes de départ et de fin.</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><code>grid-row: 2 / 4;</code> - De la ligne 2 à 4 (occupe 2 lignes)</li>
+                    <li><code>grid-row: span 3;</code> - S'étend sur 3 lignes</li>
+                    <li><code>grid-row-start: 1;</code> et <code>grid-row-end: 3;</code> - Forme longue</li>
+                </ul>
+            </div>
+            
+            <h3>Code CSS</h3>
+            
+            <div class="code-block">
+              <pre>
+<span class="keyword">.item</span> {
+  <span class="property">grid-row</span>: <span class="value">2 / 4</span>; <span class="comment">/* De la ligne 2 à 4 */</span>
+}
+
+<span class="keyword">.item-tall</span> {
+  <span class="property">grid-row</span>: <span class="value">1 / 4</span>; <span class="comment">/* Occupe 3 lignes */</span>
+}
+ </pre>           
+</div>
+            
+            <h3>Résultat visuel - grille 4 colonnes × 5 lignes</h3>
+            <div class="grid-visual demo-grid-row" role="region" aria-label="Démonstration grid-row">
+                <div class="grid-item row-item-1" role="article" aria-label="Item occupant lignes 1 à 3">
+                    Item 1
+                    <span class="item-label">grid-row: 1 / 3</span>
+                </div>
+                <div class="grid-item row-item-2" role="article" aria-label="Item occupant lignes 1 à 4">
+                    Item 2
+                    <span class="item-label">grid-row: 1 / 4</span>
+                </div>
+                <div class="grid-item row-item-3" role="article" aria-label="Item occupant ligne 1">
+                    Item 3
+                    <span class="item-label">grid-row: 1 / 2</span>
+                </div>
+                <div class="grid-item row-item-4" role="article" aria-label="Item occupant lignes 3 à 6">
+                    Item 4
+                    <span class="item-label">grid-row: 3 / 6</span>
+                </div>
+                <div class="grid-item row-item-5" role="article" aria-label="Item occupant lignes 4 à 6">
+                    Item 5
+                    <span class="item-label">grid-row: 4 / 6</span>
+                </div>
+                <div class="grid-item row-item-6" role="article" aria-label="Item occupant lignes 2 à 4">
+                    Item 6
+                    <span class="item-label">grid-row: 2 / 4</span>
+                </div>
+            </div>
+            
+            <div class="note">
+                <strong>Note :</strong> L'Item 2 avec <code>grid-row: 1 / 4</code> s'étend sur 3 lignes verticalement, 
+                tandis que l'Item 3 occupe une seule ligne.
+            </div>
+        </section>
+        
+        <!-- Démonstration justify-self -->
+        <section class="demo-section">
+            <h2>4. Propriété justify-self</h2>
+            
+            <div class="properties-info" role="complementary" aria-label="Explication justify-self">
+                <p><strong>justify-self</strong> : Aligne un élément horizontalement dans sa cellule de grille.</p>
+                <p>Valeurs possibles :</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><code>start</code> - Aligne au début (gauche)</li>
+                    <li><code>center</code> - Centre horizontalement</li>
+                    <li><code>end</code> - Aligne à la fin (droite)</li>
+                    <li><code>stretch</code> - Étire pour remplir (défaut)</li>
+                </ul>
+            </div>
+            
+            <h3>Code CSS</h3>
+            <div class="code-block">
+              <pre>
+<span class="keyword">.item</span> {
+  <span class="property">justify-self</span>: <span class="value">center</span>; <span class="comment">/* Alignement horizontal */</span>
+}
+
+<span class="keyword">.item-start</span> {
+  <span class="property">justify-self</span>: <span class="value">start</span>;
+}
+
+<span class="keyword">.item-end</span> {
+  <span class="property">justify-self</span>: <span class="value">end</span>;
+}
+            
+</pre>
+</div>
+            
+            <h3>Résultat Visuel</h3>
+            <div class="grid-visual demo-justify-self" role="region" aria-label="Démonstration justify-self">
+                <div class="grid-item justify-start" role="article" aria-label="Item aligné à gauche">
+                    Start
+                    <span class="item-label">justify-self: start</span>
+                </div>
+                <div class="grid-item justify-center" role="article" aria-label="Item centré">
+                    Center
+                    <span class="item-label">justify-self: center</span>
+                </div>
+                <div class="grid-item justify-end" role="article" aria-label="Item aligné à droite">
+                    End
+                    <span class="item-label">justify-self: end</span>
+                </div>
+                <div class="grid-item justify-stretch" role="article" aria-label="Item étiré">
+                    Stretch
+                    <span class="item-label">justify-self: stretch</span>
+                </div>
+                <div class="grid-item justify-center" role="article" aria-label="Item centré">
+                    Center
+                    <span class="item-label">justify-self: center</span>
+                </div>
+                <div class="grid-item justify-start" role="article" aria-label="Item aligné à gauche">
+                    Start
+                    <span class="item-label">justify-self: start</span>
+                </div>
+            </div>
+            
+            <div class="note">
+                <strong>Note :</strong> Les items avec <code>justify-self: start/center/end</code> ont une largeur fixe de 100px 
+                pour mieux visualiser l'alignement. <br> L'item <code>stretch</code> remplit toute la largeur de sa cellule.
+            </div>
+        </section>
+        
+        <!-- Démonstration align-self -->
+        <section class="demo-section">
+            <h2>5. Propriété align-self</h2>
+            
+            <div class="properties-info" role="complementary" aria-label="Explication align-self">
+                <p><strong>align-self</strong> : Aligne un élément verticalement dans sa cellule de grille.</p>
+                <p>Valeurs possibles :</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><code>start</code> - Aligne en haut</li>
+                    <li><code>center</code> - Centre verticalement</li>
+                    <li><code>end</code> - Aligne en bas</li>
+                    <li><code>stretch</code> - Étire pour remplir (défaut)</li>
+                </ul>
+            </div>
+            
+            <h3>Code CSS</h3>
+            <div class="code-block">
+              <pre>
+<span class="keyword">.item</span> {
+  <span class="property">align-self</span>: <span class="value">center</span>; <span class="comment">/* Alignement vertical */</span>
+}
+
+<span class="keyword">.item-start</span> {
+  <span class="property">align-self</span>: <span class="value">start</span>;
+}
+
+<span class="keyword">.item-end</span> {
+  <span class="property">align-self</span>: <span class="value">end</span>;
+}
+ </pre>           
+</div>
+            
+            <h3>Résultat Visuel</h3>
+            <div class="grid-visual demo-align-self" role="region" aria-label="Démonstration align-self">
+                <div class="grid-item align-start" role="article" aria-label="Item aligné en haut">
+                    Start
+                    <span class="item-label">align-self: start</span>
+                </div>
+                <div class="grid-item align-center" role="article" aria-label="Item centré">
+                    Center
+                    <span class="item-label">align-self: center</span>
+                </div>
+                <div class="grid-item align-end" role="article" aria-label="Item aligné en bas">
+                    End
+                    <span class="item-label">align-self: end</span>
+                </div>
+                <div class="grid-item align-stretch" role="article" aria-label="Item étiré">
+                    Stretch
+                    <span class="item-label">align-self: stretch</span>
+                </div>
+                <div class="grid-item align-center" role="article" aria-label="Item centré">
+                    Center
+                    <span class="item-label">align-self: center</span>
+                </div>
+                <div class="grid-item align-start" role="article" aria-label="Item aligné en haut">
+                    Start
+                    <span class="item-label">align-self: start</span>
+                </div>
+            </div>
+            
+            <div class="note">
+                <strong>Note :</strong> Les items avec <code>align-self: start/center/end</code> ont une hauteur fixe de 60px 
+                pour mieux visualiser l'alignement. L'item <code>stretch</code> remplit toute la hauteur de sa cellule.
+            </div>
+        </section>
+        
+        <!-- Démonstration combinée -->
+        <section class="demo-section">
+            <h2>6. Exemple Complet - Combinaison des Propriétés</h2>
+            
+            <div class="properties-info" role="complementary" aria-label="Explication exemple combiné">
+                <p><strong>Combinaison de toutes les propriétés</strong> pour créer un layout complexe et personnalisé.</p>
+                <p>Chaque item utilise plusieurs propriétés simultanément pour un contrôle précis.</p>
+            </div>
+            
+            <h3>Code CSS</h3>
+            <div class="code-block">
+              <pre>
+<span class="keyword">.item-1</span> {
+  <span class="property">grid-column</span>: <span class="value">1 / 3</span>;
+  <span class="property">grid-row</span>: <span class="value">1 / 2</span>;
+  <span class="property">justify-self</span>: <span class="value">center</span>;
+  <span class="property">align-self</span>: <span class="value">center</span>;
+}
+
+<span class="keyword">.item-2</span> {
+  <span class="property">grid-column</span>: <span class="value">3 / 5</span>;
+  <span class="property">grid-row</span>: <span class="value">1 / 3</span>;
+  <span class="property">justify-self</span>: <span class="value">stretch</span>;
+  <span class="property">align-self</span>: <span class="value">stretch</span>;
+}
+
+<span class="keyword">.item-3</span> {
+  <span class="property">grid-column</span>: <span class="value">1 / 2</span>;
+  <span class="property">grid-row</span>: <span class="value">2 / 4</span>;
+  <span class="property">justify-self</span>: <span class="value">start</span>;
+  <span class="property">align-self</span>: <span class="value">end</span>;
+}
+            
+</pre>
+</div>
+            
+            <h3>Résultat Visuel - Layout complexe</h3>
+            <div class="grid-visual demo-combined" role="region" aria-label="Démonstration combinée">
+                <div class="grid-item combined-1" role="article" aria-label="Item 1 centré">
+                    Item 1
+                    <span class="item-label">col: 1/3 | row: 1/2</span>
+                    <span class="item-label">justify: center | align: center</span>
+                </div>
+                <div class="grid-item combined-2" role="article" aria-label="Item 2 étiré">
+                    Item 2
+                    <span class="item-label">col: 3/5 | row: 1/3</span>
+                    <span class="item-label">justify: stretch | align: stretch</span>
+                </div>
+                <div class="grid-item combined-3" role="article" aria-label="Item 3 start/end">
+                    Item 3
+                    <span class="item-label">col: 1/2 | row: 2/4</span>
+                    <span class="item-label">justify: start | align: end</span>
+                </div>
+                <div class="grid-item combined-4" role="article" aria-label="Item 4 end/start">
+                    Item 4
+                    <span class="item-label">col: 2/4 | row: 3/5</span>
+                    <span class="item-label">justify: end | align: start</span>
+                </div>
+                <div class="grid-item combined-5" role="article" aria-label="Item 5 centré">
+                    Item 5
+                    <span class="item-label">col: 4/5 | row: 3/5</span>
+                    <span class="item-label">justify: center | align: center</span>
+                </div>
+            </div>
+            
+            <div class="note">
+                <strong>Note :</strong> Cette démonstration montre comment combiner <code>grid-column</code>, <code>grid-row</code>, 
+                <code>justify-self</code> et <code>align-self</code> pour créer des layouts sophistiqués avec un contrôle précis 
+                sur chaque élément.
+            </div>
+        </section>
+        
+        <!-- Tableau comparatif -->
+        <section class="demo-section">
+            <h2>7. Tableau comparatif des propriétés</h2>
+            
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Propriété</th>
+                        <th>Type</th>
+                        <th>Valeurs</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>grid-area</code></td>
+                        <td>Position</td>
+                        <td>nom de zone</td>
+                        <td>Assigne l'élément à une zone nommée</td>
+                    </tr>
+                    <tr>
+                        <td><code>grid-column</code></td>
+                        <td>Position</td>
+                        <td>ligne-début / ligne-fin</td>
+                        <td>Positionne sur les colonnes</td>
+                    </tr>
+                    <tr>
+                        <td><code>grid-row</code></td>
+                        <td>Position</td>
+                        <td>ligne-début / ligne-fin</td>
+                        <td>Positionne sur les lignes</td>
+                    </tr>
+                    <tr>
+                        <td><code>justify-self</code></td>
+                        <td>Alignement</td>
+                        <td>start | center | end | stretch</td>
+                        <td>Aligne horizontalement dans la cellule</td>
+                    </tr>
+                    <tr>
+                        <td><code>align-self</code></td>
+                        <td>Alignement</td>
+                        <td>start | center | end | stretch</td>
+                        <td>Aligne verticalement dans la cellule</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <!-- Récapitulatif -->
+        <section class="demo-section">
+            <h2>Récapitulatif et bonnes pratiques</h2>
+            
+            <h3>Concepts clés à retenir</h3>
+            <ul style="margin-left: 20px; margin-top: 15px;">
+                <li><strong>grid-area</strong> : Méthode la plus lisible pour assigner des éléments aux zones nommées</li>
+                <li><strong>grid-column / grid-row</strong> : Contrôle précis du positionnement avec les numéros de lignes</li>
+                <li><strong>justify-self</strong> : Alignement horizontal individuel (axe des colonnes)</li>
+                <li><strong>align-self</strong> : Alignement vertical individuel (axe des lignes)</li>
+                <li>Les propriétés d'alignement <code>-self</code> surchargent les valeurs du conteneur pour un item spécifique</li>
+            </ul>
+            
+            <h3>Bonnes pratiques</h3>
+            <div class="visual-guide" style="margin-top: 20px;">
+                <strong>✅ Recommandations :</strong>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Utilisez <code>grid-template-areas</code> + <code>grid-area</code> pour les layouts principaux</li>
+                    <li>Utilisez <code>grid-column</code> / <code>grid-row</code> pour les positionnements dynamiques</li>
+                    <li>Combinez plusieurs propriétés pour un contrôle précis</li>
+                    <li>Préférez <code>span N</code> pour indiquer le nombre de cellules plutôt que calculer les lignes de fin</li>
+                    <li>Utilisez les propriétés d'alignement <code>-self</code> avec parcimonie pour ne pas complexifier le code</li>
+                </ul>
+            </div>
+            
+            <h3>Différences avec flexbox</h3>
+            <table class="comparison-table" style="margin-top: 20px;">
+                <thead>
+                    <tr>
+                        <th>Aspect</th>
+                        <th>CSS Grid</th>
+                        <th>Flexbox</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Dimensions</strong></td>
+                        <td>Bidimensionnel (lignes ET colonnes)</td>
+                        <td>Unidimensionnel (ligne OU colonne)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Positionnement</strong></td>
+                        <td>Précis avec numéros de lignes</td>
+                        <td>Relatif à l'ordre du DOM</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Alignement</strong></td>
+                        <td>justify-self, align-self par item</td>
+                        <td>align-self uniquement</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cas d'usage</strong></td>
+                        <td>Layouts de pages, grilles complexes</td>
+                        <td>Composants, barres de navigation</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="note" style="margin-top: 20px;">
+                <strong>💡 Astuce finale :</strong> Grid et Flexbox ne sont pas concurrents mais complémentaires ! <br> 
+                Utilisez Grid pour la structure globale de votre page et Flexbox pour les composants internes. <br>
+                Cette approche hybride offre le meilleur des deux systèmes.
+            </div>
+        </section>
+    </main>
+    
+    <footer class="page-footer">
+        <p>&copy; 2026 <a href="https://www.mode83.fr" rel="noopener" aria-label="Site web MODE 83">MODE 83</a> - Centre de formation numérique à Draguignan</p>
+        <p>Formation DWWM - Développement Web</p>
+    </footer>
+</body>
+</html>
